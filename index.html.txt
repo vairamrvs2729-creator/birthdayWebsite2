@@ -1,0 +1,242 @@
+<div class="noise-overlay"></div>
+<canvas id="canvas-particles"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="audio-toggle" id="musicToggle">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-music"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <h1 class="reveal"><span class="gradient-text">Happy Birthday,</span><br>Beautiful Soul.</h1>
+        <p class="reveal">Today isn't just another day. It's a celebration of the moment the world became a much brighter place. Ready to explore our journey?</p>
+        <button class="cta-btn reveal" onclick="scrollToJourney()">Begin the Journey</button>
+    </div>
+</section>
+
+<!-- Timeline Section -->
+<section class="section-padding" id="journey">
+    <div class="container">
+        <h2 class="section-title reveal">Our Chapters</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content glass-card">
+                    <h3>The First Chapter</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">Where it all began. A simple hello that turned into something I never expected to find.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content glass-card">
+                    <h3>Laughter & Late Nights</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">From deep conversations to the inside jokes that only we understand. Every second has been a gift.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content glass-card">
+                    <h3>The Little Things</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">It's the way you smile when you're tired, and the way you make the most mundane days feel like an adventure.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Photo Gallery -->
+<section class="section-padding">
+    <div class="container">
+        <h2 class="section-title reveal">Captured Moments</h2>
+        <div class="gallery-grid">
+            <!-- Using aesthetic placeholders - user would replace with real URLs -->
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=600" alt="Memory 1">
+                <div class="gallery-overlay">Perfect Memories</div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=600" alt="Memory 2">
+                <div class="gallery-overlay">Endless Laughter</div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=600" alt="Memory 3">
+                <div class="gallery-overlay">Our Spark</div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1530103043960-ef38714abb15?auto=format&fit=crop&q=80&w=600" alt="Memory 4">
+                <div class="gallery-overlay">Pure Joy</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reasons Section -->
+<section class="section-padding">
+    <div class="container">
+        <h2 class="section-title reveal">Why You're Extraordinary</h2>
+        <div class="reasons-grid">
+            <div class="glass-card reason-card reveal">
+                <h3>Your Kindness</h3>
+                <p style="color: var(--text-muted); margin-top: 15px;">The way you care for people and the warmth you radiate is truly one of a kind.</p>
+            </div>
+            <div class="glass-card reason-card reveal">
+                <h3>Your Strength</h3>
+                <p style="color: var(--text-muted); margin-top: 15px;">You handle everything life throws at you with such grace and resilience. It's inspiring.</p>
+            </div>
+            <div class="glass-card reason-card reveal">
+                <h3>Your Smile</h3>
+                <p style="color: var(--text-muted); margin-top: 15px;">It's my favorite sight in the world. It has the power to fix even my worst days instantly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Letter Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="letter-wrap glass-card reveal">
+            <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 30px;">A Note From My Heart</h2>
+            <div class="letter-content" id="typewriterText">
+                Dear You,
+
+                I wanted to take a moment to tell you how much you truly mean to me. In a world that can sometimes feel chaotic, you are my favorite kind of peace. 
+
+                Thank you for being exactly who you are. Thank you for the laughs, the support, and for sharing your light with me. You deserve the world today and every day.
+
+                May your 2025 be filled with as much magic as you bring into my life. 
+
+                With all my love,
+                Always. <span class="heart">❤</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final Surprise -->
+<section class="celebration" id="final">
+    <div class="container">
+        <div class="cake-container">🎂</div>
+        <h2 class="reveal" style="font-size: 3rem;">Happy Birthday!</h2>
+        <p class="reveal" style="margin: 20px 0;">The best is yet to come.</p>
+        <button class="cta-btn reveal" onclick="triggerConfetti()">Make a Wish</button>
+    </div>
+</section>
+
+<footer style="padding: 40px; text-align: center; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--glass-border);">
+    Created with <span class="heart">❤</span> for You | 2025
+</footer>
+
+<script>
+    // --- Particle Background Logic ---
+    const canvas = document.getElementById('canvas-particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initParticles() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        particles = [];
+        for (let i = 0; i < 100; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2 + 1,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.5,
+                opacity: Math.random() * 0.5 + 0.2
+            });
+        }
+    }
+
+    function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            p.x += p.speedX;
+            p.y += p.speedY;
+            if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+        });
+        requestAnimationFrame(drawParticles);
+    }
+
+    // --- Scroll Reveal Logic ---
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    // --- Confetti Logic ---
+    const confCanvas = document.getElementById('confetti-canvas');
+    const confCtx = confCanvas.getContext('2d');
+    let confetti = [];
+
+    function triggerConfetti() {
+        confCanvas.width = window.innerWidth;
+        confCanvas.height = window.innerHeight;
+        for (let i = 0; i < 150; i++) {
+            confetti.push({
+                x: Math.random() * confCanvas.width,
+                y: -10,
+                size: Math.random() * 10 + 5,
+                color: `hsl(${Math.random() * 360}, 70%, 60%)`,
+                speedY: Math.random() * 5 + 2,
+                speedX: (Math.random() - 0.5) * 3,
+                rotation: Math.random() * 360
+            });
+        }
+        animateConfetti();
+    }
+
+    function animateConfetti() {
+        if (confetti.length === 0) return;
+        confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+        confetti.forEach((c, index) => {
+            c.y += c.speedY;
+            c.x += c.speedX;
+            c.rotation += 2;
+            confCtx.fillStyle = c.color;
+            confCtx.save();
+            confCtx.translate(c.x, c.y);
+            confCtx.rotate((c.rotation * Math.PI) / 180);
+            confCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size);
+            confCtx.restore();
+            if (c.y > confCanvas.height) confetti.splice(index, 1);
+        });
+        requestAnimationFrame(animateConfetti);
+    }
+
+    // --- Helpers ---
+    function scrollToJourney() {
+        document.getElementById('journey').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- Init ---
+    window.addEventListener('load', () => {
+        initParticles();
+        drawParticles();
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+
+    window.addEventListener('resize', initParticles);
+
+    // Music Toggle (Visual only, as browsers block autoplay)
+    let isPlaying = false;
+    document.getElementById('musicToggle').addEventListener('click', function() {
+        isPlaying = !isPlaying;
+        this.style.background = isPlaying ? 'var(--accent-primary)' : 'var(--glass)';
+        // In a real scenario, you'd trigger an <audio> tag here
+        if (isPlaying) {
+            console.log("Music would play here...");
+            triggerConfetti(); // Bonus joy
+        }
+    });
+</script>
